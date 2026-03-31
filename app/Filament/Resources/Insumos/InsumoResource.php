@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Filament\Resources\Insumos;
+
+use App\Filament\Resources\Insumos\Pages\CreateInsumo;
+use App\Filament\Resources\Insumos\Pages\EditInsumo;
+use App\Filament\Resources\Insumos\Pages\ListInsumos;
+use App\Filament\Resources\Insumos\Pages\ViewInsumo;
+use App\Filament\Resources\Insumos\Schemas\InsumoForm;
+use App\Filament\Resources\Insumos\Schemas\InsumoInfolist;
+use App\Filament\Resources\Insumos\Tables\InsumosTable;
+use App\Models\Insumo;
+use BackedEnum;
+use Filament\Forms\Components\TextInput;
+use Filament\Tables\Columns\TextColumn;
+use Filament\Forms\Components\Select;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Support\RawJs;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+
+class InsumoResource extends Resource
+{
+    protected static ?string $model = Insumo::class;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    protected static ?string $recordTitleAttribute = 'insumo';
+
+    public static function form(Schema $schema): Schema
+    {
+        // return InsumoForm::configure($schema);
+        return $schema
+        ->schema([
+           
+        TextInput::make('nome')->required()->label('Nome Completo'),
+        TextInput::make('preco_custo')->numeric()->prefix('R$')->label('Preço de Custo'),
+        TextInput::make('quantidade')->numeric()->suffix(fn (Get $get) => $get('unit')),
+        TextInput::make('estoque')->numeric()->default(0)->label('Estoque Atual'),
+        Select::make('unit')->options
+        (['kg' => 'Quilogramas (kg)','ml' => 'Mililitros (ml)','g' => 'Gramas (g)','l' => 'Litros (l)',])
+    ->live(),
+        ]);                        
+    }
+
+    public static function infolist(Schema $schema): Schema
+    {
+        return InsumoInfolist::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        // return InsumosTable::configure($table);
+        return $table
+            ->columns([
+                TextColumn::make('nome')->searchable(),
+                TextColumn::make('unidade de medida'),
+                TextColumn::make('preco_custo')->money('BRL'),
+                TextColumn::make('estoque'),
+            ]);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListInsumos::route('/'),
+            'create' => CreateInsumo::route('/create'),
+            'view' => ViewInsumo::route('/{record}'),
+            'edit' => EditInsumo::route('/{record}/edit'),
+        ];
+    }
+}
