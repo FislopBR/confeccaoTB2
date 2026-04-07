@@ -11,6 +11,7 @@ use App\Filament\Resources\Pedidos\Schemas\PedidoInfolist;
 use App\Filament\Resources\Pedidos\Tables\PedidosTable;
 use App\Models\Pedido;
 use BackedEnum;
+use UnitEnum;
 use Dom\Text;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -28,6 +29,16 @@ class PedidoResource extends Resource
     protected static ?string $model = Pedido::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+        protected static ?string $navigationLabel = 'pedidos';
+
+    protected static ?string $modelLabel = 'criar pedido';
+
+    protected static ?string $pluralModelLabel = 'Pedidos';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Vendas';
+
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'pedido';
 

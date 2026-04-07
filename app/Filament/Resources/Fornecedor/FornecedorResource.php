@@ -11,6 +11,7 @@ use App\Filament\Resources\Fornecedor\Schemas\FornecedorInfolist;
 use App\Filament\Resources\Fornecedor\Tables\FornecedorTable;
 use App\Models\Fornecedor;
 use BackedEnum;
+use UnitEnum;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Support\RawJs;
@@ -24,6 +25,16 @@ class FornecedorResource extends Resource
     protected static ?string $model = Fornecedor::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+        protected static ?string $navigationLabel = 'Fornecedores';
+
+    protected static ?string $modelLabel = 'criar fornecedor';
+
+    protected static ?string $pluralModelLabel = 'Fornecedores';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Cadastros';
+
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'Fornecedor';
 

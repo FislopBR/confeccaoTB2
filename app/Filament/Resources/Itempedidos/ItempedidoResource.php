@@ -11,6 +11,7 @@ use App\Filament\Resources\Itempedidos\Schemas\ItempedidoInfolist;
 use App\Filament\Resources\Itempedidos\Tables\ItempedidosTable;
 use App\Models\Itempedido;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -21,6 +22,16 @@ class ItempedidoResource extends Resource
     protected static ?string $model = Itempedido::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+        protected static ?string $navigationLabel = 'items pedidos';
+
+    protected static ?string $modelLabel = 'criar item pedido';
+
+    protected static ?string $pluralModelLabel = 'Items do Pedido';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Vendas';
+
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'itempedido';
 

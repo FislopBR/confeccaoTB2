@@ -11,6 +11,7 @@ use App\Filament\Resources\Cliente\Schemas\ClienteInfolist;
 use App\Filament\Resources\Cliente\Tables\ClienteTable;
 use App\Models\Cliente;
 use BackedEnum;
+use UnitEnum;   
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Support\RawJs;
@@ -24,9 +25,19 @@ use function Laravel\Prompts\text;
 
 class ClienteResource extends Resource
 {
-    protected static ?string $model = Cliente::class;
+    protected static ?string $model = Cliente::class;    
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    protected static ?string $navigationLabel = 'Clientes';
+
+    protected static ?string $modelLabel = 'criar cliente';
+
+    protected static ?string $pluralModelLabel = 'Clientes';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Cadastros';
+    
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $recordTitleAttribute = 'Clientes';
 

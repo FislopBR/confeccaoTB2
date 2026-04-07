@@ -9,12 +9,16 @@ use App\Filament\Resources\Permissions\Pages\ViewPermission;
 use App\Filament\Resources\Permissions\Schemas\PermissionForm;
 use App\Filament\Resources\Permissions\Schemas\PermissionInfolist;
 use App\Filament\Resources\Permissions\Tables\PermissionsTable;
-use App\Models\Permission;
+// use App\Models\Permission;
+use Spatie\Permission\Models\Permission;
 use BackedEnum;
+use UnitEnum;
+use Filament\Facades\Filament;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use SebastianBergmann\CodeCoverage\Report\Xml\Unit;
 
 class PermissionResource extends Resource
 {
@@ -22,11 +26,36 @@ class PermissionResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    protected static ?string $navigationLabel = 'Permissões';
+
+    protected static ?string $modelLabel = 'criar permissão';
+
+    protected static ?string $pluralModelLabel = 'Permissões';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Adiministração';
+
+    protected static ?int $navigationSort = 3;
+
     protected static ?string $recordTitleAttribute = 'Permissões';
 
     public static function form(Schema $schema): Schema
     {
-        return PermissionForm::configure($schema);
+        // return PermissionForm::configure($schema);
+        return $schema
+        ->schema([
+            \Filament\Forms\Components\TextInput::make('name')
+                ->label('Nome da Permissão')
+                ->required()
+                ->unique(ignoreRecord: true)
+                ->maxLength(255)
+                ->columnSpanFull(),
+
+            \Filament\Forms\Components\TextInput::make('guard_name')
+                ->label('Nível de Permissão')
+                ->required()
+                ->maxLength(20)
+                ->columnSpanFull(),
+        ]);
     }
 
     public static function infolist(Schema $schema): Schema
@@ -36,7 +65,29 @@ class PermissionResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return PermissionsTable::configure($table);
+        // return PermissionsTable::configure($table);
+        return $table
+        ->columns([
+            \Filament\Tables\Columns\TextColumn::make('name')
+                ->label('Nome da Permissão')
+                ->searchable()
+                ->sortable(),
+
+            \Filament\Tables\Columns\TextColumn::make('guard_name')
+                ->label('Nível de Permissão')
+                ->searchable()
+                ->sortable(),
+
+            \Filament\Tables\Columns\TextColumn::make('created_at')
+                ->label('Criado em')
+                ->dateTime('d/m/y')
+                ->sortable(),
+        ]);
+
+        // ->acitions([
+        //     \Filament\Tables\Actions\ViewAction::make(),
+        //     \Filament\Tables\Actions\EditAction::make(),
+        // ]);
     }
 
     public static function getRelations(): array

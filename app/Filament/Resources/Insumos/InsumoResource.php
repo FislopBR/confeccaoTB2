@@ -11,6 +11,7 @@ use App\Filament\Resources\Insumos\Schemas\InsumoInfolist;
 use App\Filament\Resources\Insumos\Tables\InsumosTable;
 use App\Models\Insumo;
 use BackedEnum;
+use UnitEnum;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\Select;
@@ -27,6 +28,16 @@ class InsumoResource extends Resource
     protected static ?string $model = Insumo::class;
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+        protected static ?string $navigationLabel = 'Insumos';
+
+    protected static ?string $modelLabel = 'criar insumo';
+
+    protected static ?string $pluralModelLabel = 'Insumos';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Fornecimento';
+
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $recordTitleAttribute = 'insumo';
 

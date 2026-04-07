@@ -9,8 +9,10 @@ use App\Filament\Resources\Roles\Pages\ViewRole;
 use App\Filament\Resources\Roles\Schemas\RoleForm;
 use App\Filament\Resources\Roles\Schemas\RoleInfolist;
 use App\Filament\Resources\Roles\Tables\RolesTable;
-use App\Models\Role;
+// use App\Models\Role;
+use Spatie\Permission\Models\Role;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -20,13 +22,45 @@ class RoleResource extends Resource
 {
     protected static ?string $model = Role::class;
 
+    // public static function canAccess(): bool
+    // {
+    //     return auth()->user()->hasRole('admin') ?? false;
+    // }
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+        protected static ?string $navigationLabel = 'cargos';
+
+    protected static ?string $modelLabel = 'criar cargo';
+
+    protected static ?string $pluralModelLabel = 'Cargos';
+
+    protected static string|UnitEnum|null $navigationGroup = 'Adiministração';
+
+    protected static ?int $navigationSort = 2;
 
     protected static ?string $recordTitleAttribute = 'Cargos';
 
     public static function form(Schema $schema): Schema
     {
-        return RoleForm::configure($schema);
+        // return RoleForm::configure($schema);
+        return $schema
+        ->schema([
+            \Filament\Forms\Components\TextInput::make('name')
+                ->label('Cargo')
+                ->required()
+                ->unique(ignoreRecord: true)
+                ->maxLength(255)
+                ->columnSpanFull(),
+
+            \Filament\Forms\Components\Select::make('permissions')
+                ->label('Permissões de acesso')
+                ->multiple()
+                ->relationship('permissions', 'name')
+                ->preload()
+                ->columnSpanFull(),
+        ]);
+
     }
 
     public static function infolist(Schema $schema): Schema
@@ -36,7 +70,29 @@ class RoleResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return RolesTable::configure($table);
+        // return RolesTable::configure($table);
+        return $table
+        ->columns([
+            \Filament\Tables\Columns\TextColumn::make('name')
+                ->label('Nome da Permissão')
+                ->searchable()
+                ->sortable(),
+
+            \Filament\Tables\Columns\TextColumn::make('guard_name')
+                ->label('Nível de Permissão')
+                ->searchable()
+                ->sortable(),
+
+            \Filament\Tables\Columns\TextColumn::make('created_at')
+                ->label('Criado em')
+                ->dateTime('d/m/y')
+                ->sortable(),
+        ]);
+
+        // ->acitions([
+        //     \Filament\Tables\Actions\ViewAction::make(),
+        //     \Filament\Tables\Actions\EditAction::make(),
+        // ]);
     }
 
     public static function getRelations(): array
